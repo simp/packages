@@ -5,8 +5,15 @@
 # The packages are the RPMs of every component pinned in simp-core's
 # Puppetfile.pinned, at a chosen simp-core ref: SIMP components from their
 # own GitHub Releases, third-party modules from this repository's releases
-# (see release_third_party_rpms.yml). .github/scripts/repodata_rpms.rb picks
+# (see release_third_party_rpms.yml). When the simp-core ref is a tag with a
+# simp-core GitHub Release, that release's `simp` and `simp-extras`
+# metapackages are included as well. .github/scripts/repodata_rpms.rb picks
 # them.
+#
+# A channel is only published from a simp-core release tag, so its
+# metapackages and every other package come from the same pins. Dry runs and
+# pull requests can use any ref; without a release they leave the
+# metapackages out.
 #
 # For each dist (el8, el9, el10), in an AlmaLinux container of that release:
 #
@@ -48,7 +55,7 @@ on:
           - unstable
         default: unstable
       simp_core_ref:
-        description: 'simp/simp-core branch, tag or commit to take the pins from'
+        description: 'simp/simp-core release tag (or, for a dry run, any branch, tag or commit) to take the pins from'
         required: false
         default: 'master'
       dry_run:
@@ -105,10 +112,24 @@ jobs:
           echo "simp_core_sha=${simp_core_sha}" >> "$GITHUB_OUTPUT"
           echo "dists=$(jq -nc '[8, 9, 10] | map({dist: "el\(.)", major: "\(.)"})')" >> "$GITHUB_OUTPUT"
 
-          ruby .github/scripts/repodata_rpms.rb simp-core/Puppetfile.pinned el8 el9 el10 > rpms.tsv
+          release=()
+          if gh api "repos/simp/simp-core/releases/tags/${SIMP_CORE_REF}" > /dev/null 2>&1; then
+            release=(--simp-core-release "$SIMP_CORE_REF")
+            metapackages="from the simp/simp-core ${SIMP_CORE_REF} release"
+          elif [[ "$PUBLISH" == 'true' ]]; then
+            echo "::error ::simp/simp-core has no release ${SIMP_CORE_REF}; a channel is only published from a release tag"
+            exit 1
+          else
+            echo "::warning ::simp/simp-core has no release ${SIMP_CORE_REF}; leaving out the simp and simp-extras metapackages"
+            metapackages='left out (no simp/simp-core release)'
+          fi
+
+          ruby .github/scripts/repodata_rpms.rb "${release[@]}" simp-core/Puppetfile.pinned el8 el9 el10 > rpms.tsv
 
           {
-            echo "simp/simp-core ${simp_core_sha}"
+            echo "simp/simp-core ${SIMP_CORE_REF} (${simp_core_sha})"
+            echo
+            echo "Metapackages: ${metapackages}"
             echo
             cut -f1 rpms.tsv | sort | uniq -c | awk '{ print "- " $2 ": " $1 " RPMs" }'
           } | tee -a "$GITHUB_STEP_SUMMARY"

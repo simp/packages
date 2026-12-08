@@ -15,6 +15,9 @@
 #   release_third_party_rpms.yml. The version is the one in the module's
 #   metadata.json at its pin, and the highest <release> wins.
 #
+# With `--simp-core-release TAG`, the RPMs attached to simp/simp-core's
+# release TAG (the `simp` and `simp-extras` metapackages) are listed too.
+#
 # Where a release holds several builds of the same package (a rebuild adds
 # `-2` RPMs beside the `-1` ones), only the newest is listed. Source RPMs are
 # left out.
@@ -23,12 +26,13 @@
 # https://github.com/<path> is the RPM's download URL. Fails, listing every
 # problem, if any component has no release or no RPM for a requested dist.
 #
-# Usage: repodata_rpms.rb PUPPETFILE DIST [DIST ...]
+# Usage: repodata_rpms.rb [--simp-core-release TAG] PUPPETFILE DIST [DIST ...]
 #
 # Needs an authenticated `gh` CLI.
 
 require 'json'
 require 'open3'
+require 'optparse'
 require_relative 'pinned_puppetfile'
 
 # Pins under this moduledir aren't packaged as RPMs (simp-doc)
@@ -84,8 +88,14 @@ def newest_rpms(urls)
   newest.values
 end
 
+usage = "Usage: #{File.basename($PROGRAM_NAME)} [--simp-core-release TAG] PUPPETFILE DIST [DIST ...]"
+simp_core_release = nil
+OptionParser.new(usage) do |o|
+  o.on('--simp-core-release TAG', 'Also list the RPMs of simp/simp-core release TAG') { |t| simp_core_release = t }
+end.parse!
+
 puppetfile, *dists = ARGV
-abort "Usage: #{File.basename($PROGRAM_NAME)} PUPPETFILE DIST [DIST ...]" if puppetfile.nil? || dists.empty?
+abort usage if puppetfile.nil? || dists.empty?
 
 # Every simp/packages release: tag => asset download URLs
 packages_releases = gh_api(
@@ -99,6 +109,25 @@ end
 
 errors = []
 listed = []
+
+# Lists the newest RPMs among `urls` for every requested dist
+add_rpms = lambda do |name, source, urls|
+  rpms = newest_rpms(urls)
+  dists.each do |dist|
+    found = rpms.select { |r| r[:dist] == dist }
+    if found.empty?
+      errors << "#{name}: no #{dist} RPM in #{source}"
+      next
+    end
+
+    found.each do |r|
+      raise "unexpected download URL #{r[:url]}" unless r[:url].start_with?('https://github.com/')
+
+      listed << [dist, r[:url].delete_prefix('https://github.com/')]
+    end
+  end
+  warn "#{name}: #{source}"
+end
 
 PinnedPuppetfile.new(puppetfile).modules.each do |m|
   if m[:moduledir] == UNPACKAGED_DIR
@@ -128,23 +157,18 @@ PinnedPuppetfile.new(puppetfile).modules.each do |m|
       urls = gh_api("repos/simp/#{repo}/releases/tags/#{m[:tag]}", jq: '.assets[].browser_download_url').lines.map(&:strip)
     end
 
-    rpms = newest_rpms(urls)
-    dists.each do |dist|
-      found = rpms.select { |r| r[:dist] == dist }
-      if found.empty?
-        errors << "#{m[:name]}: no #{dist} RPM in #{source}"
-        next
-      end
-
-      found.each do |r|
-        raise "unexpected download URL #{r[:url]}" unless r[:url].start_with?('https://github.com/')
-
-        listed << [dist, r[:url].delete_prefix('https://github.com/')]
-      end
-    end
-    warn "#{m[:name]}: #{source}"
+    add_rpms.call(m[:name], source, urls)
   rescue StandardError => e
     errors << "#{m[:name]}: #{e.message}"
+  end
+end
+
+if simp_core_release
+  begin
+    urls = gh_api("repos/simp/simp-core/releases/tags/#{simp_core_release}", jq: '.assets[].browser_download_url').lines.map(&:strip)
+    add_rpms.call('simp-core', "simp/simp-core #{simp_core_release}", urls)
+  rescue StandardError => e
+    errors << "simp-core: #{e.message}"
   end
 end
 

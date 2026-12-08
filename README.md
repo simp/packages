@@ -16,7 +16,10 @@ The site is deployed by the `Deploy GitHub Pages` workflow
 
 The `RELENG: Publish yum repository metadata` workflow
 (`.github/workflows/repodata.yml`) builds a channel (currently `unstable`)
-from the components pinned in simp-core's `Puppetfile.pinned`. For el8, el9
+from a simp-core release tag: the `simp` and `simp-extras` metapackages
+attached to that release, plus every component pinned in its
+`Puppetfile.pinned`. A dry run can use any simp-core branch or commit, and
+leaves out the metapackages if there is no release. For el8, el9
 and el10 it checks that every RPM is signed with `RPM-GPG-KEY-SIMP-7`,
 generates the metadata with each package pointing at its GitHub Release
 download, checks with `dnf repoclosure` that everything can be installed from
