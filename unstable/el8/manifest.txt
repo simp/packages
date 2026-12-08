@@ -1,6 +1,6 @@
 # SIMP unstable el8
-# Pins: simp/simp-core 926357fc07daf3e165e73a88c614fc8e921cce63
-# Built by https://github.com/simp/packages/actions/runs/47988700127
+# Pins: simp/simp-core bafa6c11d4f0d3d8440a5e3449e87afc72e1c29f
+# Built by https://github.com/simp/packages/actions/runs/48084103279
 https://github.com/simp/packages/releases/download/pupmod-ayohrling-local_security_policy-2.2.0-1/pupmod-ayohrling-local_security_policy-2.2.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-fervid-auditpol-1.0.1-1/pupmod-fervid-auditpol-1.0.1-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-ipcrm-registry_acl-0.2.1-1/pupmod-ipcrm-registry_acl-0.2.1-1.el8.noarch.rpm
@@ -101,7 +101,7 @@ https://github.com/simp/pupmod-simp-mate/releases/download/2.1.0/pupmod-simp-mat
 https://github.com/simp/pupmod-simp-mozilla/releases/download/6.1.0/pupmod-simp-mozilla-6.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-named/releases/download/7.2.0/pupmod-simp-named-7.2.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-nfs/releases/download/9.0.2/pupmod-simp-nfs-9.0.2-2.el8.noarch.rpm
-https://github.com/simp/pupmod-simp-nm/releases/download/0.4.0/pupmod-simp-nm-0.4.0-1.el8.noarch.rpm
+https://github.com/simp/pupmod-simp-nm/releases/download/0.5.0/pupmod-simp-nm-0.5.0-1.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-oath/releases/download/1.1.0/pupmod-simp-oath-1.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-oddjob/releases/download/3.1.0/pupmod-simp-oddjob-3.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-openscap/releases/download/7.1.1/pupmod-simp-openscap-7.1.1-2.el8.noarch.rpm
@@ -149,7 +149,7 @@ https://github.com/simp/rubygem-simp-cli/releases/download/8.0.0/rubygem-simp-cl
 https://github.com/simp/rubygem-simp-cli/releases/download/8.0.0/rubygem-simp-cli-doc-8.0.0-2.el8.noarch.rpm
 https://github.com/simp/rubygem-simp-cli/releases/download/8.0.0/rubygem-simp-cli-highline-2.1.0-2.el8.noarch.rpm
 https://github.com/simp/rubygem-simp-compliance_engine/releases/download/2.0.0/pupmod-simp-compliance_engine-2.0.0-1.el8.noarch.rpm
-https://github.com/simp/simp-adapter/releases/download/2.3.0/simp-adapter-2.3.0-1.el8.noarch.rpm
+https://github.com/simp/simp-adapter/releases/download/2.3.1/simp-adapter-2.3.1-1.el8.noarch.rpm
 https://github.com/simp/simp-environment-skeleton/releases/download/8.0.0/simp-environment-skeleton-8.0.0-1.el8.noarch.rpm
 https://github.com/simp/simp-gpgkeys/releases/download/4.0.3/simp-gpgkeys-4.0.3-1.el8.noarch.rpm
 https://github.com/simp/simp-rsync-skeleton/releases/download/7.1.2/simp-rsync-skeleton-7.1.2-1.el8.noarch.rpm
