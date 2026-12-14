@@ -1,6 +1,6 @@
 # SIMP unstable el8
-# Pins: simp/simp-core 4dc0ed9ea482910271d55d65d17ed3c49e8e1315
-# Built by https://github.com/simp/packages/actions/runs/48420556755
+# Pins: simp/simp-core 767b023b07f74b658f038286e0fcf977707c8601
+# Built by https://github.com/simp/packages/actions/runs/49325280040
 https://github.com/simp/packages/releases/download/pupmod-ayohrling-local_security_policy-2.2.0-1/pupmod-ayohrling-local_security_policy-2.2.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-fervid-auditpol-1.0.1-1/pupmod-fervid-auditpol-1.0.1-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-ipcrm-registry_acl-0.2.1-1/pupmod-ipcrm-registry_acl-0.2.1-1.el8.noarch.rpm
@@ -17,7 +17,7 @@ https://github.com/simp/packages/releases/download/pupmod-puppet-gitlab-11.1.0-1
 https://github.com/simp/packages/releases/download/pupmod-puppet-kmod-5.1.0-1/pupmod-puppet-kmod-5.1.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-puppet-nsswitch-4.0.0-1/pupmod-puppet-nsswitch-4.0.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-puppet-posix_acl-4.0.0-1/pupmod-puppet-posix_acl-4.0.0-1.el8.noarch.rpm
-https://github.com/simp/packages/releases/download/pupmod-puppet-snmp-8.0.0-1/pupmod-puppet-snmp-8.0.0-1.el8.noarch.rpm
+https://github.com/simp/packages/releases/download/pupmod-puppet-snmp-8.1.0-1/pupmod-puppet-snmp-8.1.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-puppet-systemd-11.1.0-1/pupmod-puppet-systemd-11.1.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-puppet-windows_firewall-6.0.0-1/pupmod-puppet-windows_firewall-6.0.0-1.el8.noarch.rpm
 https://github.com/simp/packages/releases/download/pupmod-puppet-windowsfeature-5.0.0-1/pupmod-puppet-windowsfeature-5.0.0-1.el8.noarch.rpm
@@ -109,9 +109,9 @@ https://github.com/simp/pupmod-simp-pam/releases/download/9.6.0/pupmod-simp-pam-
 https://github.com/simp/pupmod-simp-pki/releases/download/7.1.0/pupmod-simp-pki-7.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-polkit/releases/download/7.1.0/pupmod-simp-polkit-7.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-postfix/releases/download/7.3.0/pupmod-simp-postfix-7.3.0-2.el8.noarch.rpm
-https://github.com/simp/pupmod-simp-pupmod/releases/download/13.1.2/pupmod-simp-pupmod-13.1.2-2.el8.noarch.rpm
+https://github.com/simp/pupmod-simp-pupmod/releases/download/13.2.0/pupmod-simp-pupmod-13.2.0-1.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-resolv/releases/download/1.1.0/pupmod-simp-resolv-1.1.0-2.el8.noarch.rpm
-https://github.com/simp/pupmod-simp-rngd/releases/download/0.2.0/pupmod-simp-rngd-0.2.0-2.el8.noarch.rpm
+https://github.com/simp/pupmod-simp-rngd/releases/download/0.3.0/pupmod-simp-rngd-0.3.0-1.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-rsync/releases/download/8.2.1/pupmod-simp-rsync-8.2.1-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-rsyslog/releases/download/11.0.1/pupmod-simp-rsyslog-11.0.1-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-selinux/releases/download/5.0.0/pupmod-simp-selinux-5.0.0-1.el8.noarch.rpm
@@ -126,10 +126,10 @@ https://github.com/simp/pupmod-simp-simp_grub/releases/download/2.1.0/pupmod-sim
 https://github.com/simp/pupmod-simp-simp_nfs/releases/download/2.1.1/pupmod-simp-simp_nfs-2.1.1-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-simp_options/releases/download/3.2.0/pupmod-simp-simp_options-3.2.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-simp_rsyslog/releases/download/1.2.0/pupmod-simp-simp_rsyslog-1.2.0-2.el8.noarch.rpm
-https://github.com/simp/pupmod-simp-simp_snmpd/releases/download/3.0.1/pupmod-simp-simp_snmpd-3.0.1-2.el8.noarch.rpm
+https://github.com/simp/pupmod-simp-simp_snmpd/releases/download/4.1.0/pupmod-simp-simp_snmpd-4.1.0-1.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-simpkv/releases/download/1.1.0/pupmod-simp-simpkv-1.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-simplib/releases/download/7.2.4/pupmod-simp-simplib-7.2.4-1.el8.noarch.rpm
-https://github.com/simp/pupmod-simp-ssh/releases/download/11.0.2/pupmod-simp-ssh-11.0.2-2.el8.noarch.rpm
+https://github.com/simp/pupmod-simp-ssh/releases/download/11.0.3/pupmod-simp-ssh-11.0.3-1.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-sssd/releases/download/11.2.0/pupmod-simp-sssd-11.2.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-stunnel/releases/download/10.0.1/pupmod-simp-stunnel-10.0.1-2.el8.noarch.rpm
 https://github.com/simp/pupmod-simp-sudo/releases/download/7.1.2/pupmod-simp-sudo-7.1.2-2.el8.noarch.rpm
@@ -145,15 +145,15 @@ https://github.com/simp/pupmod-simp-vsftpd/releases/download/10.0.1/pupmod-simp-
 https://github.com/simp/pupmod-simp-x2go/releases/download/1.1.0/pupmod-simp-x2go-1.1.0-2.el8.noarch.rpm
 https://github.com/simp/pupmod-voxpupuli-selinux/releases/download/simp-6.1.0/pupmod-simp-vox_selinux-6.1.0-1.el8.noarch.rpm
 https://github.com/simp/puppet-gpasswd/releases/download/2.2.1/pupmod-simp-gpasswd-2.2.1-1.el8.noarch.rpm
-https://github.com/simp/rubygem-simp-cli/releases/download/8.0.0/rubygem-simp-cli-8.0.0-2.el8.noarch.rpm
-https://github.com/simp/rubygem-simp-cli/releases/download/8.0.0/rubygem-simp-cli-doc-8.0.0-2.el8.noarch.rpm
-https://github.com/simp/rubygem-simp-cli/releases/download/8.0.0/rubygem-simp-cli-highline-2.1.0-2.el8.noarch.rpm
+https://github.com/simp/rubygem-simp-cli/releases/download/8.1.0/rubygem-simp-cli-8.1.0-1.el8.noarch.rpm
+https://github.com/simp/rubygem-simp-cli/releases/download/8.1.0/rubygem-simp-cli-doc-8.1.0-1.el8.noarch.rpm
+https://github.com/simp/rubygem-simp-cli/releases/download/8.1.0/rubygem-simp-cli-highline-2.1.0-1.el8.noarch.rpm
 https://github.com/simp/rubygem-simp-compliance_engine/releases/download/2.0.0/pupmod-simp-compliance_engine-2.0.0-1.el8.noarch.rpm
 https://github.com/simp/simp-adapter/releases/download/2.3.1/simp-adapter-2.3.1-1.el8.noarch.rpm
-https://github.com/simp/simp-core/releases/download/7.0.0-alpha.2/simp-7.0.0.alpha.2-1.el8.noarch.rpm
-https://github.com/simp/simp-core/releases/download/7.0.0-alpha.2/simp-extras-7.0.0.alpha.2-1.el8.noarch.rpm
+https://github.com/simp/simp-core/releases/download/7.0.0-alpha.3/simp-7.0.0.alpha.3-1.el8.noarch.rpm
+https://github.com/simp/simp-core/releases/download/7.0.0-alpha.3/simp-extras-7.0.0.alpha.3-1.el8.noarch.rpm
 https://github.com/simp/simp-environment-skeleton/releases/download/8.0.0/simp-environment-skeleton-8.0.0-1.el8.noarch.rpm
 https://github.com/simp/simp-gpgkeys/releases/download/5.0.0/simp-gpgkeys-5.0.0-1.el8.noarch.rpm
-https://github.com/simp/simp-rsync-skeleton/releases/download/7.1.2/simp-rsync-skeleton-7.1.2-1.el8.noarch.rpm
+https://github.com/simp/simp-rsync-skeleton/releases/download/7.2.0/simp-rsync-skeleton-7.2.0-1.el8.noarch.rpm
 https://github.com/simp/simp-selinux-policy/releases/download/1.2.0/simp-selinux-policy-1.2.0-1.el8.noarch.rpm
 https://github.com/simp/simp-utils/releases/download/6.10.0/simp-utils-6.10.0-2.el8.noarch.rpm
