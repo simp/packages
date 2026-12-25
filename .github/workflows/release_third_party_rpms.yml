@@ -84,7 +84,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0.10'
+          ruby-version: '4.1.0'
 
       - name: 'List the modules to build'
         id: plan
